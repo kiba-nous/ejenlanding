@@ -41,9 +41,10 @@ WhatsApp fallback to real checkout automatically.
 
 ## 2. Configure the Calendly event ⬅️ recommended
 
-The embed currently points at `https://calendly.com/ejencukaimy`, which shows
-your event picker. Buyers land one click from booking rather than directly on
-it — fine to launch with, better to tighten.
+✅ The embed points at the dedicated event,
+`https://calendly.com/ejencukaimy/personal-tax-guide-1-hour`, so buyers land
+straight on its booking screen. The checklist below is what that event should
+have configured.
 
 1. Create an event type: **"Konsultasi Cukai Peribadi (60 minit)"**
 2. Add a **required custom question: "No. WhatsApp"**
@@ -54,11 +55,8 @@ it — fine to launch with, better to tighten.
 4. Buffer: 10 min after. Minimum notice: 12 hours.
 5. Reminders: email + SMS at 24h and 1h — this is what actually prevents
    no-shows.
-6. Then update `src/config/site.ts` so buyers skip the picker:
-
-```ts
-export const CALENDLY_EVENT_URL = `${CALENDLY_BASE}/konsultasi-cukai-peribadi`;
-```
+6. `CALENDLY_EVENT_URL` in `src/config/site.ts` holds the event link; update
+   it there if the event's slug ever changes.
 
 ---
 

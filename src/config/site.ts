@@ -56,12 +56,11 @@ export const CHIPIN = {
 /**
  * Calendly scheduling page.
  *
- * Once the dedicated event type exists, append its slug here — e.g.
- * `${CALENDLY_BASE}/konsultasi-cukai-peribadi` — so buyers land straight on
- * the booking screen instead of the event picker.
+ * The event URL points at the dedicated 1-hour consultation event, so buyers
+ * land straight on its booking screen instead of the event picker.
  */
 export const CALENDLY_BASE = 'https://calendly.com/ejencukaimy';
-export const CALENDLY_EVENT_URL = CALENDLY_BASE;
+export const CALENDLY_EVENT_URL = `${CALENDLY_BASE}/personal-tax-guide-1-hour`;
 
 /**
  * Filing and advisory work is quoted per year of assessment. Real cases have
