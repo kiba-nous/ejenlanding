@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, ExternalLink, MessageCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ExternalLink } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { useLanguage } from '../contexts/LanguageContext';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { trackEvent, buildWhatsAppUrl } from '../utils/analytics';
-import { CALENDLY_EVENT_URL, CONSULTATION, BOOKING_STORAGE_KEY, CONTACT_EMAIL, WHATSAPP_DISPLAY } from '../config/site';
+import { trackEvent } from '../utils/analytics';
+import { CALENDLY_EVENT_URL, CONSULTATION, CONTACT_EMAIL } from '../config/site';
 import { Button } from './ui/button';
 import { CheckItem } from './ui/Section';
 
@@ -25,31 +25,15 @@ import { CheckItem } from './ui/Section';
  * one-time token issued by the Chip-in webhook and verified here.
  */
 
-interface CalendlyPrefill {
-  name?: string;
-  email?: string;
-  customAnswers?: Record<string, string>;
-}
-
 declare global {
   interface Window {
     Calendly?: {
-      initInlineWidget: (options: { url: string; parentElement: HTMLElement; prefill?: CalendlyPrefill }) => void;
+      initInlineWidget: (options: { url: string; parentElement: HTMLElement }) => void;
     };
   }
 }
 
 const CALENDLY_SCRIPT = 'https://assets.calendly.com/assets/external/widget.js';
-
-/** Reads the details stashed on /konsultasi-peribadi before checkout. */
-function readStashedDetails(): { name: string; email: string; phone: string } | null {
-  try {
-    const raw = sessionStorage.getItem(BOOKING_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
 
 export function BookingThankYou() {
   const { pick } = useLanguage();
@@ -59,16 +43,9 @@ export function BookingThankYou() {
 
   usePageMeta({ title: pick('Pilih masa sesi anda', 'Pick your session time'), noindex: true });
 
-  // Load Calendly and mount the inline widget with whatever we know about
-  // the buyer. Missing details are fine — Calendly simply asks for them.
+  // Load Calendly and mount the inline widget. Calendly asks the buyer for
+  // their name and email itself.
   useEffect(() => {
-    const stashed = readStashedDetails();
-    const prefill: CalendlyPrefill = {};
-    if (stashed?.name) prefill.name = stashed.name;
-    if (stashed?.email) prefill.email = stashed.email;
-    // a1 maps to the first custom question on the Calendly event ("No. WhatsApp").
-    if (stashed?.phone) prefill.customAnswers = { a1: stashed.phone };
-
     const mount = () => {
       if (!widgetRef.current || !window.Calendly) {
         setWidgetFailed(true);
@@ -77,7 +54,6 @@ export function BookingThankYou() {
       window.Calendly.initInlineWidget({
         url: `${CALENDLY_EVENT_URL}?hide_gdpr_banner=1`,
         parentElement: widgetRef.current,
-        prefill,
       });
     };
 
@@ -112,13 +88,6 @@ export function BookingThankYou() {
 
       trackEvent('calendly_booked', { value: CONSULTATION.priceMYR, currency: 'MYR' });
       setBooked(true);
-
-      // The stash has served its purpose; don't leave contact details behind.
-      try {
-        sessionStorage.removeItem(BOOKING_STORAGE_KEY);
-      } catch {
-        // Nothing to clean up.
-      }
     };
 
     window.addEventListener('message', onMessage);
@@ -214,22 +183,7 @@ export function BookingThankYou() {
 
             <div className="mt-8 text-[14px] text-ink-500">
               <p>{pick('Perlukan bantuan dengan tempahan anda?', 'Need help with your booking?')}</p>
-              <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-                <a
-                  href={buildWhatsAppUrl(
-                    pick(
-                      'Hi eCukai! Saya baru bayar untuk Konsultasi Cukai Peribadi dan perlukan bantuan dengan tempahan saya.',
-                      'Hi eCukai! I just paid for a Personal Tax Consultation and need help with my booking.'
-                    )
-                  )}
-                  onClick={() => trackEvent('whatsapp_click', { location: 'booking_thank_you' })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  {WHATSAPP_DISPLAY}
-                </a>
+              <p className="mt-2">
                 <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-brand-700 hover:underline">
                   {CONTACT_EMAIL}
                 </a>

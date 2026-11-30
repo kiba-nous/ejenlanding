@@ -1,13 +1,12 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { CalendarCheck, Clock, Lock, MessageCircle, ShieldCheck, UserCheck, Video } from 'lucide-react';
+import { CalendarCheck, Clock, Lock, ShieldCheck, UserCheck, Video } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { useLanguage } from '../contexts/LanguageContext';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { trackEvent, buildWhatsAppUrl } from '../utils/analytics';
-import { CHIPIN, CONSULTATION, BOOKING_STORAGE_KEY, CONTACT_EMAIL, SITE_ORIGIN, WHATSAPP_DISPLAY } from '../config/site';
+import { trackEvent } from '../utils/analytics';
+import { CHIPIN, CONSULTATION, CONTACT_EMAIL, SITE_ORIGIN } from '../config/site';
 import { Accordion } from './ui/Accordion';
 import { JsonLd } from './JsonLd';
 import { ORG_ID, breadcrumbs, faqPage, graph } from '../data/schema';
@@ -23,81 +22,35 @@ import { reveal } from './ui/motion';
  * keeps the calendar free of no-shows.
  *
  * Flow: this page → Chip-in checkout → /booking/thank-you → Calendly.
+ * No form and no WhatsApp step: Chip-in collects the buyer's details at
+ * checkout and Calendly asks for name and email when they book.
  *
  * This page used to be Malay-only regardless of the language toggle; all
  * copy now follows it.
  */
 
-function BookingForm() {
-  const { pick } = useLanguage();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [error, setError] = useState('');
+/** Sends the buyer to Chip-in; Chip-in's success redirect lands on /booking/thank-you. */
+function goToCheckout(location: string) {
+  trackEvent('consultation_checkout_click', {
+    value: CONSULTATION.priceMYR,
+    currency: 'MYR',
+    location,
+  });
+  window.location.href = CHIPIN.consultation;
+}
 
-  const checkoutReady = CHIPIN.consultation.length > 0;
+function CheckoutCard() {
+  const { pick } = useLanguage();
   const unit = pick(CONSULTATION.unitBm, CONSULTATION.unitEn);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (name.trim().length < 2) {
-      setError(pick('Sila masukkan nama anda.', 'Please enter your name.'));
-      return;
-    }
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
-      setError(pick('Sila masukkan alamat emel yang sah.', 'Please enter a valid email address.'));
-      return;
-    }
-    if (phone.replace(/\D/g, '').length < 9) {
-      setError(pick('Sila masukkan nombor WhatsApp yang sah.', 'Please enter a valid WhatsApp number.'));
-      return;
-    }
-
-    setError('');
-
-    const details = { name: name.trim(), email: email.trim(), phone: phone.trim() };
-
-    // Stash for prefill on the way back from Chip-in. sessionStorage survives
-    // the round trip because checkout navigates in this same tab — which is
-    // why this is a same-tab redirect and not a new window.
-    try {
-      sessionStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(details));
-    } catch {
-      // Private mode or storage disabled — Calendly will just ask again.
-    }
-
-    trackEvent('consultation_checkout_click', {
-      value: CONSULTATION.priceMYR,
-      currency: 'MYR',
-      checkout_ready: checkoutReady,
-    });
-
-    if (checkoutReady) {
-      window.location.href = CHIPIN.consultation;
-      return;
-    }
-
-    // Chip-in product not created yet — route the lead to WhatsApp rather
-    // than dropping it. Setting CHIPIN.consultation is all that's needed to
-    // switch this over.
-    window.location.href = buildWhatsAppUrl(
-      [
-        pick(`Hi eCukai! Saya ${details.name}.`, `Hi eCukai! I'm ${details.name}.`),
-        '',
-        pick(
-          `Saya ingin tempah Konsultasi Cukai Peribadi (${CONSULTATION.priceLabel} / ${CONSULTATION.unitBm}).`,
-          `I'd like to book a Personal Tax Consultation (${CONSULTATION.priceLabel} / ${CONSULTATION.unitEn}).`
-        ),
-        `${pick('Emel', 'Email')}: ${details.email}`,
-        '',
-        pick('Boleh bantu saya aturkan masa dan pembayaran?', 'Could you help me arrange a time and payment?'),
-      ].join('\n')
-    );
-  };
+  const steps = [
+    pick(`Bayar ${CONSULTATION.priceLabel} dengan selamat melalui Chip-in`, `Pay ${CONSULTATION.priceLabel} securely via Chip-in`),
+    pick('Pilih tarikh dan masa anda terus di kalendar', 'Pick your date and time straight on the calendar'),
+    pick('Terima pautan sesi video dalam emel anda', 'Get the video session link in your email'),
+  ];
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="card rounded-xl3 p-7 md:p-8">
+    <div className="card rounded-xl3 p-7 md:p-8">
       <div className="flex items-baseline gap-2">
         <span className="text-[40px] font-extrabold tracking-tight text-ink-900">{CONSULTATION.priceLabel}</span>
         <span className="text-[15px] font-medium text-ink-500">/ {unit}</span>
@@ -109,47 +62,32 @@ function BookingForm() {
         )}
       </p>
 
-      <div className="mt-6 space-y-4">
-        <div>
-          <label htmlFor="bk-name" className="field-label">{pick('Nama', 'Name')}</label>
-          <input id="bk-name" type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name"
-            placeholder={pick('Nama penuh anda', 'Your full name')} className="field" />
-        </div>
-        <div>
-          <label htmlFor="bk-email" className="field-label">{pick('Emel', 'Email')}</label>
-          <input id="bk-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email"
-            placeholder="nama@emel.com" className="field" />
-        </div>
-        <div>
-          <label htmlFor="bk-phone" className="field-label">{pick('Nombor WhatsApp', 'WhatsApp number')}</label>
-          <input id="bk-phone" type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel"
-            placeholder="012-345 6789" className="field" />
-        </div>
-      </div>
+      <ol className="mt-6 space-y-3">
+        {steps.map((step, i) => (
+          <li key={step} className="flex items-start gap-3 text-[14.5px] text-ink-700">
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-50 text-[12px] font-bold text-brand-700">
+              {i + 1}
+            </span>
+            {step}
+          </li>
+        ))}
+      </ol>
 
-      {error && (
-        <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-2.5 text-[13.5px] font-medium text-red-700">{error}</p>
-      )}
-
-      <Button type="submit" size="lg" className="mt-6 w-full">
-        {checkoutReady
-          ? pick(`Bayar ${CONSULTATION.priceLabel} & pilih masa`, `Pay ${CONSULTATION.priceLabel} & pick a time`)
-          : pick(`Tempah sesi ${CONSULTATION.priceLabel}`, `Book a ${CONSULTATION.priceLabel} session`)}
+      <Button size="lg" className="mt-7 w-full" onClick={() => goToCheckout('hero_card')}>
+        {pick(`Bayar ${CONSULTATION.priceLabel} & pilih masa`, `Pay ${CONSULTATION.priceLabel} & pick a time`)}
       </Button>
 
       <ul className="mt-5 space-y-2 text-[12.5px] text-ink-500">
         <li className="flex items-center gap-2">
           <Lock className="h-3.5 w-3.5 shrink-0" />
-          {checkoutReady
-            ? pick('Pembayaran selamat melalui Chip-in', 'Secure payment via Chip-in')
-            : pick('Kami akan hubungi anda untuk sahkan masa dan pembayaran', 'We’ll contact you to confirm the time and payment')}
+          {pick('Pembayaran selamat melalui Chip-in', 'Secure payment via Chip-in')}
         </li>
         <li className="flex items-center gap-2">
           <CalendarCheck className="h-3.5 w-3.5 shrink-0" />
           {pick('Pilih slot anda sendiri selepas pembayaran', 'Pick your own slot after payment')}
         </li>
       </ul>
-    </form>
+    </div>
   );
 }
 
@@ -310,7 +248,7 @@ export function ConsultationPage() {
             </div>
 
             <motion.div {...reveal(0.1)} className="lg:col-span-5">
-              <BookingForm />
+              <CheckoutCard />
             </motion.div>
           </div>
         </section>
@@ -359,16 +297,6 @@ export function ConsultationPage() {
               <p className="mt-6 text-[14px] text-ink-500">
                 {pick('Ada soalan lain?', 'Other questions?')}{' '}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-brand-700 hover:underline">{CONTACT_EMAIL}</a>
-                {' '}·{' '}
-                <a
-                  href={buildWhatsAppUrl()}
-                  onClick={() => trackEvent('whatsapp_click', { location: 'consultation_faq' })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-brand-700 hover:underline"
-                >
-                  {WHATSAPP_DISPLAY}
-                </a>
               </p>
             </div>
             <motion.div {...reveal(0.05)} className="lg:col-span-8">
@@ -389,22 +317,8 @@ export function ConsultationPage() {
                   {CONSULTATION.priceLabel} / {pick(CONSULTATION.unitBm, CONSULTATION.unitEn)} · {pick('Pilih slot anda sendiri selepas pembayaran', 'Pick your own slot after payment')}
                 </p>
                 <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                  <Button
-                    variant="white"
-                    size="lg"
-                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                  >
-                    {pick('Tempah sesi anda', 'Book your session')}
-                  </Button>
-                  <Button
-                    href={buildWhatsAppUrl()}
-                    variant="ghost"
-                    size="lg"
-                    className="text-white hover:bg-white/10 hover:text-white"
-                    onClick={() => trackEvent('whatsapp_click', { location: 'consultation_cta' })}
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    {pick('Tanya dulu di WhatsApp', 'Ask first on WhatsApp')}
+                  <Button variant="white" size="lg" onClick={() => goToCheckout('final_cta')}>
+                    {pick(`Bayar ${CONSULTATION.priceLabel} & pilih masa`, `Pay ${CONSULTATION.priceLabel} & pick a time`)}
                   </Button>
                 </div>
               </div>

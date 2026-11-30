@@ -16,8 +16,10 @@ export const WhatsAppButton: React.FC = () => {
   const { pathname } = useLocation();
 
   // The enquiry form already ends in a WhatsApp handoff; a second floating
-  // button there covered the submit button on small screens.
-  if (pathname === '/form') return null;
+  // button there covered the submit button on small screens. The paid
+  // consultation flow is pay → book on Calendly, with no WhatsApp step.
+  const HIDDEN_ON = ['/form', '/konsultasi-peribadi', '/booking/thank-you'];
+  if (HIDDEN_ON.includes(pathname)) return null;
 
   return (
     <a

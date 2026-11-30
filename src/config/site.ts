@@ -40,17 +40,11 @@ export const CHIPIN = {
   ebookB: 'https://pay.chip-in.asia/borangb',
 
   /**
-   * TODO: Create the "Konsultasi Cukai Peribadi" product in the Chip-in
-   * dashboard, then paste its payment link here (e.g.
-   * 'https://pay.chip-in.asia/konsultasi').
-   *
-   * Set the product's Success redirect to:
-   *   https://ecukai.my/booking/thank-you
-   *
-   * While this is empty the booking page stays fully usable — the CTA falls
-   * back to WhatsApp instead of checkout, so no lead is lost in the meantime.
+   * "Personal Tax Guide" RM149 video call. Its Success redirect in the
+   * Chip-in dashboard must be https://ecukai.my/booking/thank-you, which is
+   * where the buyer picks their Calendly slot.
    */
-  consultation: '',
+  consultation: 'https://pay.chip-in.asia/taxguide',
 } as const;
 
 /**
@@ -83,9 +77,6 @@ export const CONSULTATION = {
   unitEn: 'hour',
   durationMinutes: 60,
 } as const;
-
-/** sessionStorage key used to carry buyer details across the Chip-in round trip. */
-export const BOOKING_STORAGE_KEY = 'ejc_booking';
 
 /**
  * Malaysian tax deadlines, used to drive the seasonal urgency line.
