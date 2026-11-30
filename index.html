@@ -16,6 +16,7 @@
       name="description"
       content="Platform pemfailan cukai Malaysia. Kami hubungkan anda dengan profesional cukai dan rakan ejen cukai berdaftar LHDN untuk Borang BE, Borang B dan cukai syarikat."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://ecukai.my/" />
 
     <!-- Fonts: preconnect + non-blocking link instead of a CSS @import, which
@@ -41,6 +42,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="ms_MY" />
+    <meta property="og:locale:alternate" content="en_MY" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="eCukai | Fail cukai bersama ejen berdaftar LHDN" />
@@ -50,25 +52,70 @@
     />
     <meta name="twitter:image" content="https://ecukai.my/og-image.png" />
 
+    <!-- Site-wide structured data. Pages add their own nodes (FAQ, offers,
+         breadcrumbs) and point back here by @id. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "eCukai",
-        "description": "Platform pemfailan cukai yang bekerjasama dengan ejen cukai berdaftar LHDN. Borang BE, Borang B, cukai syarikat, perancangan cukai dan konsultasi peribadi.",
-        "url": "https://ecukai.my/",
-        "telephone": "+60103216650",
-        "email": "contact@ejencukai.my",
-        "priceRange": "RM25 - RM1950+",
-        "areaServed": { "@type": "Country", "name": "Malaysia" },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Kuala Lumpur",
-          "addressCountry": "MY"
-        },
-        "sameAs": [
-          "https://www.instagram.com/ejencukaimy",
-          "https://www.threads.net/@ejencukaimy"
+        "@graph": [
+          {
+            "@type": ["Organization", "ProfessionalService"],
+            "@id": "https://ecukai.my/#organization",
+            "name": "eCukai",
+            "alternateName": ["EjenCukai", "Ejen Cukai", "ecukai.my"],
+            "legalName": "Employou Technologies",
+            "description": "Platform pemfailan cukai Malaysia yang bekerjasama dengan rakan ejen cukai berdaftar LHDN. Borang BE, Borang B, cukai syarikat (Borang C), perancangan cukai, e-Invois dan konsultasi cukai peribadi.",
+            "url": "https://ecukai.my/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://ecukai.my/android-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "image": "https://ecukai.my/og-image.png",
+            "telephone": "+60103216650",
+            "email": "contact@ejencukai.my",
+            "priceRange": "RM25 - RM1950+",
+            "currenciesAccepted": "MYR",
+            "areaServed": { "@type": "Country", "name": "Malaysia" },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kuala Lumpur",
+              "addressCountry": "MY"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "telephone": "+60103216650",
+              "email": "contact@ejencukai.my",
+              "availableLanguage": ["ms", "en"],
+              "areaServed": "MY"
+            },
+            "knowsAbout": [
+              "Cukai pendapatan Malaysia",
+              "LHDN e-Filing",
+              "Borang BE",
+              "Borang B",
+              "Borang C",
+              "Pelepasan cukai individu",
+              "e-Invois MyInvois",
+              "Cukai pegangan",
+              "Duti setem"
+            ],
+            "sameAs": [
+              "https://www.instagram.com/ejencukaimy",
+              "https://www.threads.net/@ejencukaimy",
+              "https://play.google.com/store/apps/details?id=my.ejencukai.receiptscanner"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://ecukai.my/#website",
+            "url": "https://ecukai.my/",
+            "name": "eCukai",
+            "inLanguage": ["ms-MY", "en-MY"],
+            "publisher": { "@id": "https://ecukai.my/#organization" }
+          }
         ]
       }
     </script>

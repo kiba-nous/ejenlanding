@@ -4,9 +4,27 @@ https://ejencukai.my/.netlify/functions/*      /.netlify/functions/:splat  200
 https://www.ejencukai.my/.netlify/functions/*  /.netlify/functions/:splat  200
 https://ejencukai.my/*      https://ecukai.my/:splat  301!
 https://www.ejencukai.my/*  https://ecukai.my/:splat  301!
+# Plain-http twins, so http://ejencukai.my goes straight to the new domain
+# in one hop instead of first bouncing to https://ejencukai.my.
+http://ejencukai.my/.netlify/functions/*      /.netlify/functions/:splat  200
+http://www.ejencukai.my/.netlify/functions/*  /.netlify/functions/:splat  200
+http://ejencukai.my/*       https://ecukai.my/:splat  301!
+http://www.ejencukai.my/*   https://ecukai.my/:splat  301!
+http://www.ecukai.my/*      https://ecukai.my/:splat  301!
 
 # Use 301 redirect to properly redirect to chatbot
 /chat/* https://chat.ejencukai.my/:splat 301
 
-# Handle client-side routing for React Router
-/* /index.html 200
+# Public pages are prerendered to static files at build time
+# (scripts/prerender.mjs), and Netlify serves those before reading these
+# rules. Client-only routes get the empty, noindex app shell; keep this list
+# in sync with the routes in src/App.tsx.
+/ebook/thank-you/*   /app-shell.html  200
+/booking/thank-you   /app-shell.html  200
+/business            /app-shell.html  200
+/tax-firms           /app-shell.html  200
+/investors           /app-shell.html  200
+
+# Anything else is a real 404. The old catch-all served the homepage with a
+# 200 for every made-up URL, which search engines index as soft-404 duplicates.
+/*  /404.html  404

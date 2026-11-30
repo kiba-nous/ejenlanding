@@ -3,7 +3,11 @@ import { CONTACT_EMAIL } from '../config/site';
 
 function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" updated="2025-09-24">
+    <LegalLayout
+      title="Privacy Policy"
+      description="How eCukai collects, uses and protects the personal and tax information you share with us, in line with Malaysia's Personal Data Protection Act 2010."
+      updated="2025-09-24"
+    >
             <section>
               <h2>1. Information We Collect</h2>
               <p>

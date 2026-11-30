@@ -5,6 +5,8 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 interface Props {
   title: string;
+  /** Search-result snippet; without one the page reuses the homepage's. */
+  description: string;
   /** ISO date of the last substantive change, e.g. "2026-08-04". */
   updated: string;
   children: React.ReactNode;
@@ -17,8 +19,8 @@ interface Props {
  * the site, and printed `new Date()` as "Last updated", which claimed the
  * policy changed every single day.
  */
-export function LegalLayout({ title, updated, children }: Props) {
-  usePageMeta({ title });
+export function LegalLayout({ title, description, updated, children }: Props) {
+  usePageMeta({ title, description });
 
   const updatedLabel = new Date(updated).toLocaleDateString('en-MY', { day: 'numeric', month: 'long', year: 'numeric' });
 

@@ -9,7 +9,8 @@ import { usePageMeta } from "../hooks/usePageMeta";
 
 function Investors() {
   const { language } = useLanguage();
-  usePageMeta({ title: language === 'en' ? 'Investors' : 'Pelabur' });
+  // Legacy page for the unlaunched product: reachable by direct link, kept out of search.
+  usePageMeta({ title: language === 'en' ? 'Investors' : 'Pelabur', noindex: true });
   const [titleNumber, setTitleNumber] = useState(0);
 
   const titles = useMemo(

@@ -1,3 +1,6 @@
+# Search engines and AI assistants (ChatGPT / OAI-SearchBot, Claude,
+# Perplexity, Gemini, Copilot) are all welcome: being quotable in AI answers
+# is part of how people find us. A summary for them lives at /llms.txt.
 User-agent: *
 Allow: /
 
@@ -5,5 +8,6 @@ Allow: /
 # the delivery URLs.
 Disallow: /ebook/thank-you/
 Disallow: /booking/thank-you
+Disallow: /app-shell.html
 
 Sitemap: https://ecukai.my/sitemap.xml

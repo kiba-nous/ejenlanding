@@ -10,7 +10,8 @@ import { PRODUCT_URLS } from "../config/site";
 
 function TaxFirms() {
   const { language } = useLanguage();
-  usePageMeta({ title: language === 'en' ? 'AI Tools for Tax Firms' : 'Alat AI untuk Firma Cukai' });
+  // Legacy page for the unlaunched product: reachable by direct link, kept out of search.
+  usePageMeta({ title: language === 'en' ? 'AI Tools for Tax Firms' : 'Alat AI untuk Firma Cukai', noindex: true });
   const [titleNumber, setTitleNumber] = useState(0);
 
   const titles = useMemo(
