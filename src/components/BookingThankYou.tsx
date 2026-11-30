@@ -189,9 +189,13 @@ export function BookingThankYou() {
                 </div>
               </div>
             ) : (
+              // Not "calendly-inline-widget": widget.js auto-initialises every
+              // element with that class from its data-url attribute, and with
+              // none set it threw on load, never defined window.Calendly, and
+              // every buyer got the fallback button instead of the calendar.
               <div
                 ref={widgetRef}
-                className="calendly-inline-widget overflow-hidden rounded-xl3 border border-ink-200"
+                className="overflow-hidden rounded-xl3 border border-ink-200"
                 style={{ minWidth: 320, height: 720 }}
               />
             )}
