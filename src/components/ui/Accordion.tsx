@@ -1,5 +1,4 @@
 import { useId, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 
 export interface AccordionItem {
@@ -17,6 +16,10 @@ interface Props {
 /**
  * Accessible FAQ list. The e-book and consultation pages each had their own
  * copy of this, one without ARIA wiring; this is the single version.
+ *
+ * Closed answers stay in the DOM, collapsed with CSS, rather than being
+ * unmounted. Search engines and AI crawlers only read what is in the HTML,
+ * and the answers are the most quotable text on the site.
  */
 export function Accordion({ items, defaultOpen = 0, className = '' }: Props) {
   const [open, setOpen] = useState<number | null>(defaultOpen);
@@ -54,22 +57,19 @@ export function Accordion({ items, defaultOpen = 0, className = '' }: Props) {
                 </span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.22, ease: 'easeOut' }}
-                  className="overflow-hidden"
-                >
-                  <p className="pb-5 pr-12 text-[15px] leading-relaxed text-ink-600">{item.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              aria-hidden={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="pb-5 pr-12 text-[15px] leading-relaxed text-ink-600">{item.a}</p>
+              </div>
+            </div>
           </div>
         );
       })}

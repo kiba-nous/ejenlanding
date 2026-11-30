@@ -51,3 +51,49 @@ export function openWhatsApp(location: string, message?: string): void {
   trackEvent('whatsapp_click', { location });
   window.location.href = buildWhatsAppUrl(message);
 }
+
+/**
+ * AI assistants that send visitors here. ChatGPT also tags its links with
+ * `utm_source=chatgpt.com`, which survives when the referrer is stripped.
+ */
+const AI_SOURCES: [pattern: RegExp, source: string][] = [
+  [/(^|\.)chatgpt\.com$|(^|\.)openai\.com$/, 'chatgpt'],
+  [/(^|\.)perplexity\.ai$/, 'perplexity'],
+  [/(^|\.)claude\.ai$/, 'claude'],
+  [/(^|\.)gemini\.google\.com$|(^|\.)bard\.google\.com$/, 'gemini'],
+  [/(^|\.)copilot\.microsoft\.com$/, 'copilot'],
+  [/(^|\.)chat\.deepseek\.com$/, 'deepseek'],
+  [/(^|\.)meta\.ai$/, 'meta_ai'],
+  [/(^|\.)grok\.com$/, 'grok'],
+];
+
+function matchAiSource(hostOrUtm: string): string | undefined {
+  const value = hostOrUtm.toLowerCase();
+  return AI_SOURCES.find(([pattern]) => pattern.test(value))?.[1];
+}
+
+/**
+ * Records a visit that arrived from an AI assistant, once per page load.
+ *
+ * GA4 files these under generic "referral" traffic, mixed in with every
+ * other site. A dedicated `ai_referral` event makes AI-search visibility
+ * (the payoff of the llms.txt and structured data work) measurable in one
+ * report, and lets it be marked as an audience or comparison.
+ */
+export function trackAiReferral(): void {
+  if (typeof window === 'undefined') return;
+
+  try {
+    const utm = new URLSearchParams(window.location.search).get('utm_source') ?? '';
+    const referrerHost = document.referrer ? new URL(document.referrer).hostname : '';
+    const source = matchAiSource(utm) ?? matchAiSource(referrerHost);
+    if (!source) return;
+
+    trackEvent('ai_referral', {
+      ai_source: source,
+      landing_page: window.location.pathname,
+    });
+  } catch {
+    // Malformed referrer: nothing to record.
+  }
+}

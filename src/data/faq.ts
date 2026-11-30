@@ -22,6 +22,10 @@ export const HOME_FAQ: Record<'bm' | 'en', FaqItem[]> = {
       a: 'Borang BE untuk individu yang hanya ada pendapatan penggajian. Borang B untuk individu yang ada pendapatan perniagaan, termasuk freelance, e-hailing atau jualan online, walaupun anda juga makan gaji.',
     },
     {
+      q: 'Bila tarikh akhir hantar Borang BE dan Borang B?',
+      a: 'Tarikh akhir e-Filing ialah 30 April untuk Borang BE dan 30 Jun untuk Borang B, bagi pendapatan tahun sebelumnya. Fail lewat boleh dikenakan penalti oleh LHDN, jadi lebih baik sediakan dokumen lebih awal.',
+    },
+    {
       q: 'Apa dokumen yang saya perlu sediakan?',
       a: 'Untuk pekerja bergaji: Penyata EA daripada majikan dan resit pelepasan (insurans, perubatan, buku, gaya hidup dan lain-lain). Untuk perniagaan: rekod jualan, perbelanjaan dan penyata bank. Tidak lengkap pun tidak mengapa, kami akan bantu susun.',
     },
@@ -37,6 +41,10 @@ export const HOME_FAQ: Record<'bm' | 'en', FaqItem[]> = {
       q: 'Bagaimana cara bayar dan berapa kosnya?',
       a: 'Kami sebut harga dahulu melalui WhatsApp berdasarkan kes anda. Harga bermula dari RM1,950 setiap tahun taksiran dan bergantung kepada kerumitan rekod anda. Anda hanya bayar selepas bersetuju dengan sebut harga, tiada caj tersembunyi.',
     },
+    {
+      q: 'Boleh saya fail cukai sendiri?',
+      a: 'Boleh. Jika kes anda mudah, e-book panduan Borang BE (RM25) atau Borang B (RM29) menerangkan setiap langkah dengan contoh pengiraan. Jika mahu semakan untuk kes anda sendiri, tempah konsultasi 60 minit bersama profesional cukai pada RM149.',
+    },
   ],
   en: [
     {
@@ -46,6 +54,10 @@ export const HOME_FAQ: Record<'bm' | 'en', FaqItem[]> = {
     {
       q: 'What is the difference between Borang BE and Borang B?',
       a: 'Borang BE is for individuals with employment income only. Borang B is for individuals with any business income, including freelance, e-hailing or online sales, even if you are also salaried.',
+    },
+    {
+      q: 'When are the Borang BE and Borang B deadlines?',
+      a: 'The e-Filing deadline is 30 April for Borang BE and 30 June for Borang B, for the previous year’s income. Late filing can draw an LHDN penalty, so it pays to get your documents ready early.',
     },
     {
       q: 'What documents do I need?',
@@ -62,6 +74,10 @@ export const HOME_FAQ: Record<'bm' | 'en', FaqItem[]> = {
     {
       q: 'How do I pay and what does it cost?',
       a: 'We quote first on WhatsApp based on your case. Fees start from RM1,950 per year of assessment and depend on how complex your records are. You only pay after agreeing to the quote, with no hidden charges.',
+    },
+    {
+      q: 'Can I file my taxes myself?',
+      a: 'Yes. If your case is simple, the Borang BE (RM25) or Borang B (RM29) e-book walks you through every step with a worked example. If you want your own case reviewed, book a 60-minute consultation with a tax professional for RM149.',
     },
   ],
 };

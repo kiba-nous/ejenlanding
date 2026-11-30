@@ -7,8 +7,10 @@ import { Footer } from './Footer';
 import { useLanguage } from '../contexts/LanguageContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { trackEvent, buildWhatsAppUrl } from '../utils/analytics';
-import { CHIPIN, CONSULTATION, BOOKING_STORAGE_KEY, CONTACT_EMAIL, WHATSAPP_DISPLAY } from '../config/site';
+import { CHIPIN, CONSULTATION, BOOKING_STORAGE_KEY, CONTACT_EMAIL, SITE_ORIGIN, WHATSAPP_DISPLAY } from '../config/site';
 import { Accordion } from './ui/Accordion';
+import { JsonLd } from './JsonLd';
+import { ORG_ID, breadcrumbs, faqPage, graph } from '../data/schema';
 import { Button } from './ui/button';
 import { Badge, CheckItem, SectionHeading } from './ui/Section';
 import { reveal } from './ui/motion';
@@ -232,6 +234,34 @@ export function ConsultationPage() {
 
   return (
     <>
+      <JsonLd
+        data={graph(
+          {
+            '@type': 'Service',
+            '@id': `${SITE_ORIGIN}/konsultasi-peribadi#service`,
+            name: pick('Konsultasi Cukai Peribadi', 'Personal Tax Consultation'),
+            serviceType: pick('Konsultasi cukai pendapatan individu', 'Individual income tax consultation'),
+            description: pick(
+              'Sesi 60 minit satu-dengan-satu bersama profesional cukai melalui panggilan video atau telefon: semakan situasi cukai, pelepasan yang layak dituntut, dan langkah seterusnya.',
+              'A 60-minute one-on-one with a tax professional by video or phone: a review of your tax situation, the reliefs you can claim, and next steps.'
+            ),
+            provider: { '@id': ORG_ID },
+            areaServed: { '@type': 'Country', name: 'Malaysia' },
+            availableChannel: { '@type': 'ServiceChannel', serviceUrl: `${SITE_ORIGIN}/konsultasi-peribadi` },
+            offers: {
+              '@type': 'Offer',
+              price: CONSULTATION.priceMYR,
+              priceCurrency: 'MYR',
+              url: `${SITE_ORIGIN}/konsultasi-peribadi`,
+            },
+          },
+          faqPage(faqs),
+          breadcrumbs([
+            { name: 'eCukai', path: '/' },
+            { name: pick('Konsultasi Cukai Peribadi', 'Personal Tax Consultation'), path: '/konsultasi-peribadi' },
+          ])
+        )}
+      />
       <Navbar />
 
       <main id="main" className="bg-white">

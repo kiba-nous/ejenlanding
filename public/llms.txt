@@ -1,0 +1,43 @@
+# eCukai
+
+> eCukai (ecukai.my, formerly EjenCukai) is a Malaysian tax filing platform. It connects individuals and businesses with tax professionals and a partner LHDN-registered tax agent with over 30 years of experience, for Borang BE, Borang B, corporate tax and tax planning. Most of the process runs over WhatsApp, in Bahasa Melayu or English.
+
+eCukai is operated by Employou Technologies, based in Kuala Lumpur, and serves clients across Malaysia. eCukai itself is a platform: it organises documents and runs the process, a tax professional reviews each case, and complex cases are handled together with the partner LHDN-registered tax agent. Clients can submit under their own name through MyTax or through the agent; this is agreed before submission.
+
+## Services and prices
+
+- Tax filing and advisory: quoted per year of assessment, from RM1,950. A written quote is given on WhatsApp before any work starts; no hidden charges.
+- Individuals: Borang BE and Borang B filing, individual tax planning, tax refund applications, CP500 appeals and reviews.
+- Businesses: corporate tax filing (Borang C, P, PT), corporate tax planning, case-based tax advisory, LHDN audit and investigation support, e-Invoice setup (MyInvois), withholding tax, stamp duty.
+- Personal tax consultation: RM149 for a 60-minute one-on-one with a tax professional, by video or phone. Advice and review only; filing is quoted separately.
+- Do-it-yourself e-books: Borang BE guide RM25, Borang B guide RM29. Step-by-step, plain language, worked tax computation, lifetime access.
+- Also: a free AI tax Q&A chat (https://ai.ejencukai.my) and the eCukai receipt-scanner app on Google Play.
+
+## How it works
+
+1. Send your details on WhatsApp (+6010 321 6650) or through the form at https://ecukai.my/form.
+2. A tax professional reviews your case and sends a quote, usually within 24 hours on working days.
+3. You confirm, and the return is prepared and submitted. Borang BE usually takes 1 to 3 working days once documents are complete; Borang B and corporate returns usually 5 to 10 working days.
+
+## Key facts for Malaysian taxpayers
+
+- You must register and file if your annual income exceeds RM34,000 after EPF deductions (about RM2,833 a month). If you already have a tax number, you must file every year even when no tax is payable.
+- Borang BE is for individuals with employment income only. Borang B is for individuals with any business income, including freelance, e-hailing or online sales, even if they are also salaried.
+- e-Filing deadlines: 30 April for Borang BE and 30 June for Borang B, for the previous year's income.
+- Documents needed: salaried filers need the EA statement and relief receipts (insurance, medical, books, lifestyle and so on); businesses need sales and expense records and bank statements.
+
+## Pages
+
+- [Home](https://ecukai.my/): services, pricing, how it works, FAQ
+- [Personal tax consultation](https://ecukai.my/konsultasi-peribadi): RM149, 60 minutes
+- [Borang BE and B e-books](https://ecukai.my/ebook): RM25 and RM29
+- [Contact form](https://ecukai.my/form): three-step enquiry, reply on WhatsApp
+- [Privacy policy](https://ecukai.my/privacy-policy)
+- [Terms of service](https://ecukai.my/terms-of-service)
+
+## Contact
+
+- WhatsApp: +6010 321 6650 (https://wa.me/60103216650)
+- Email: contact@ejencukai.my
+- Instagram: https://www.instagram.com/ejencukaimy
+- Threads: https://www.threads.net/@ejencukaimy

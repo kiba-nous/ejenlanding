@@ -10,7 +10,11 @@ import { WhyUs } from './WhyUs';
 import { HomeFaq } from './HomeFaq';
 import { FinalCta } from './FinalCta';
 import { Footer } from './Footer';
+import { JsonLd } from './JsonLd';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { HOME_FAQ } from '../data/faq';
+import { SERVICES } from '../data/services';
+import { ORG_ID, faqPage, graph } from '../data/schema';
 import { useLanguage } from '../contexts/LanguageContext';
 
 /**
@@ -21,7 +25,7 @@ import { useLanguage } from '../contexts/LanguageContext';
  * remaining doubts → act.
  */
 function Home() {
-  const { pick } = useLanguage();
+  const { language, pick } = useLanguage();
   usePageMeta({
     title: 'eCukai | Platform Pemfailan Cukai Bersama Ejen Berdaftar LHDN',
     description: pick(
@@ -32,6 +36,24 @@ function Home() {
 
   return (
     <>
+      <JsonLd
+        data={graph(
+          {
+            // Merges into the organisation node in index.html by @id.
+            '@type': 'ProfessionalService',
+            '@id': ORG_ID,
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: pick('Perkhidmatan cukai', 'Tax services'),
+              itemListElement: SERVICES.map((service) => ({
+                '@type': 'Offer',
+                itemOffered: { '@type': 'Service', name: pick(service.bm, service.en) },
+              })),
+            },
+          },
+          faqPage(HOME_FAQ[language])
+        )}
+      />
       <Navbar />
       <main id="main">
         <Hero />

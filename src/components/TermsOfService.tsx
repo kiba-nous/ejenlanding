@@ -3,7 +3,11 @@ import { CONTACT_EMAIL } from '../config/site';
 
 function TermsOfService() {
   return (
-    <LegalLayout title="Terms of Service" updated="2025-09-24">
+    <LegalLayout
+      title="Terms of Service"
+      description="The terms that apply when you use the eCukai website and our tax filing, consultation and e-book services."
+      updated="2025-09-24"
+    >
             <section>
               <h2>1. Acceptance of Terms</h2>
               <p>

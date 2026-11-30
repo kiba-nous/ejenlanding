@@ -7,6 +7,9 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { trackEvent, buildWhatsAppUrl } from '../utils/analytics';
 import { CHIPIN, CONTACT_EMAIL, WHATSAPP_DISPLAY } from '../config/site';
 import { Accordion } from './ui/Accordion';
+import { JsonLd } from './JsonLd';
+import { ORG_ID, breadcrumbs, faqPage, graph } from '../data/schema';
+import { SITE_ORIGIN } from '../config/site';
 import { Button } from './ui/button';
 import { Badge, CheckItem, SectionHeading } from './ui/Section';
 import { reveal } from './ui/motion';
@@ -112,8 +115,52 @@ export function EbookPage() {
     pick('Terpaksa bayar lebih cukai setiap tahun', 'Paying more tax than necessary every year'),
   ];
 
+  const ebookSchema = (key: ProductKey, name: string, description: string) => ({
+    '@type': 'Product',
+    '@id': `${SITE_ORIGIN}/ebook#${key}`,
+    name,
+    description,
+    category: 'E-book',
+    inLanguage: 'ms',
+    image: `${SITE_ORIGIN}/og-image.png`,
+    brand: { '@id': ORG_ID },
+    offers: {
+      '@type': 'Offer',
+      price: PRODUCTS[key].price,
+      priceCurrency: 'MYR',
+      availability: 'https://schema.org/InStock',
+      url: `${SITE_ORIGIN}/ebook`,
+      seller: { '@id': ORG_ID },
+    },
+  });
+
   return (
     <>
+      <JsonLd
+        data={graph(
+          ebookSchema(
+            'be',
+            pick('E-Book Panduan Borang BE', 'Borang BE Guide E-Book'),
+            pick(
+              'Panduan langkah demi langkah untuk pekerja bergaji mengisi Borang BE sendiri, dengan senarai pelepasan dan contoh pengiraan cukai.',
+              'A step-by-step guide for salaried employees to file Borang BE themselves, with a relief checklist and a worked tax computation.'
+            )
+          ),
+          ebookSchema(
+            'b',
+            pick('E-Book Panduan Borang B', 'Borang B Guide E-Book'),
+            pick(
+              'Panduan langkah demi langkah untuk individu yang ada pendapatan perniagaan, freelance atau sampingan mengisi Borang B sendiri.',
+              'A step-by-step guide for individuals with business, freelance or side income to file Borang B themselves.'
+            )
+          ),
+          faqPage(faqs),
+          breadcrumbs([
+            { name: 'eCukai', path: '/' },
+            { name: 'E-Book', path: '/ebook' },
+          ])
+        )}
+      />
       <Navbar />
 
       <main id="main" className="bg-white">

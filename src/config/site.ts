@@ -6,6 +6,11 @@
  * components.
  */
 
+export const SITE_NAME = 'eCukai';
+
+/** Production origin, no trailing slash. Canonicals and structured data use it. */
+export const SITE_ORIGIN = 'https://ecukai.my';
+
 /** WhatsApp business number — digits only, no "+", no spaces. */
 export const WHATSAPP_NUMBER = '60103216650';
 
