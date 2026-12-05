@@ -21,8 +21,8 @@ lost — but nobody can pay.
    - **Name:** Konsultasi Cukai Peribadi — 60 minit
    - **Price:** RM149
    - **Collect buyer name + email** at checkout (needed for reconciliation)
-2. **Success redirect:** `https://ejencukai.my/booking/thank-you`
-3. **Callback URL:** `https://ejencukai.my/.netlify/functions/chip-in-webhook`
+2. **Success redirect:** `https://ecukai.my/booking/thank-you`
+3. **Callback URL:** `https://ecukai.my/.netlify/functions/chip-in-webhook`
    *(same webhook as the e-books — it already recognises this product)*
 4. Copy the payment link and paste it into `src/config/site.ts`:
 

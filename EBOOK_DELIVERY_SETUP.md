@@ -7,15 +7,15 @@ Automated ebook delivery after Chip-in payment. No third-party middleware. One N
 ## Architecture Overview
 
 ```
-Buyer clicks "Beli Sekarang" on ejencukai.my/ebook
+Buyer clicks "Beli Sekarang" on ecukai.my/ebook
   → Chip-in hosted payment page (BE or B link)
   → Payment confirmed
   → Chip-in fires POST webhook
-  → ejencukai.my/.netlify/functions/chip-in-webhook
+  → ecukai.my/.netlify/functions/chip-in-webhook
   → Verifies signature
   → Matches Payment Link slug to correct ebook
   → Sends email via Resend with Google Drive link
-  → Buyer redirected to ejencukai.my/ebook/thank-you/be (or /b)
+  → Buyer redirected to ecukai.my/ebook/thank-you/be (or /b)
   → Thank-you page shows a "Buka E-Book" button linking to Google Drive
 ```
 
@@ -48,8 +48,8 @@ In your Chip-in Merchant Portal:
    - `Panduan Asas Cukai Individu Berbisnes (Borang B)` — set your price, slug e.g. `borangb`
 
 2. Set the **Success Redirect URL** for each payment link separately:
-   - Borang BE → `https://ejencukai.my/ebook/thank-you/be`
-   - Borang B  → `https://ejencukai.my/ebook/thank-you/b`
+   - Borang BE → `https://ecukai.my/ebook/thank-you/be`
+   - Borang B  → `https://ecukai.my/ebook/thank-you/b`
 
 3. Copy the **slug** from each payment URL — the last part of:
    ```
@@ -59,7 +59,7 @@ In your Chip-in Merchant Portal:
 
 4. Go to **Developers → Webhooks → New Live Webhook**:
    - Name: `Ebook Delivery`
-   - Callback URL: `https://ejencukai.my/.netlify/functions/chip-in-webhook`
+   - Callback URL: `https://ecukai.my/.netlify/functions/chip-in-webhook`
    - Event: `purchase.paid`
    - Click **Create**
 
@@ -315,8 +315,8 @@ slugs. Adjust the field path if Chip-in uses a different key name.
 - [ ] `EBOOK_BE_URL` and `EBOOK_B_URL` are Drive view links — tested in browser
 - [ ] Chip-in webhook configured with correct callback URL and `purchase.paid` event
 - [ ] Chip-in success redirect URLs set per product:
-      - Borang BE → `ejencukai.my/ebook/thank-you/be`
-      - Borang B  → `ejencukai.my/ebook/thank-you/b`
+      - Borang BE → `ecukai.my/ebook/thank-you/be`
+      - Borang B  → `ecukai.my/ebook/thank-you/b`
 - [ ] `EbookPage.tsx` — `CHIPIN_BE_URL` and `CHIPIN_B_URL` updated to real payment links
 - [ ] `EbookThankYou.tsx` — `driveUrl` values updated for both BE and B
 - [ ] End-to-end test: sandbox payment → email received → Drive link opens correctly
