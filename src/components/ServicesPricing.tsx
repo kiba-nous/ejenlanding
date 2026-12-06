@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Building2, MessageCircle, User } from 'lucide-react';
+import { ArrowUpRight, Building2, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SERVICES } from '../data/services';
 import { FILING } from '../config/site';
@@ -41,8 +42,8 @@ function ServicesPricing() {
           eyebrow={pick('Harga', 'Pricing')}
           title={pick('Satu harga permulaan. Sebut harga sebelum mula.', 'One starting price. A quote before we begin.')}
           subtitle={pick(
-            'Setiap kes berbeza, jadi kami tidak senaraikan harga ikut perkhidmatan. Kami semak dahulu, kemudian beri sebut harga bertulis.',
-            'Every case is different, so we don’t list a price per service. We review first, then give you a written quote.'
+            'Setiap kes berbeza. Lihat sebut harga lengkap untuk setiap perkhidmatan, atau hantar butiran anda dan kami beri sebut harga bertulis.',
+            'Every case is different. See the full quotation for every service, or send us your details and we’ll give you a written quote.'
           )}
         />
 
@@ -79,16 +80,29 @@ function ServicesPricing() {
                     </p>
                   </div>
                   <p className="pb-1 text-right text-[11.5px] leading-tight text-ink-500">
-                    / {pick(FILING.unitBm, FILING.unitEn)}
+                    {pick(FILING.unitBm, FILING.unitEn)}
                   </p>
                 </div>
 
-                <Button to="/form" size="lg" className="mt-7 w-full" onClick={() => trackEvent('pricing_cta_click', {})}>
-                  <MessageCircle className="h-[18px] w-[18px]" />
-                  {pick('Dapatkan sebut harga', 'Get a quote')}
+                <Button
+                  href="https://servis.ecukai.my"
+                  size="lg"
+                  className="mt-7 w-full"
+                  onClick={() => trackEvent('pricing_cta_click', { cta: 'full_quote' })}
+                >
+                  {pick('Lihat sebut harga penuh', 'See full quotation')}
+                  <ArrowUpRight className="h-[18px] w-[18px]" />
                 </Button>
                 <p className="mt-3 text-center text-[12.5px] text-ink-500">
-                  {pick('Percuma. Biasanya balas dalam 24 jam pada hari bekerja.', 'Free. Usually a reply within 24 hours on working days.')}
+                  {pick('Atau ', 'Or ')}
+                  <Link
+                    to="/form"
+                    className="font-semibold text-ink-800 underline underline-offset-2 hover:text-ink-950"
+                    onClick={() => trackEvent('pricing_cta_click', { cta: 'whatsapp_quote' })}
+                  >
+                    {pick('minta sebut harga di WhatsApp', 'ask for a quote on WhatsApp')}
+                  </Link>
+                  {pick('. Percuma, biasanya dibalas dalam 24 jam.', '. Free, usually answered within 24 hours.')}
                 </p>
 
                 {/* Barcode flourish */}

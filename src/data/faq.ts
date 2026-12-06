@@ -39,7 +39,7 @@ export const HOME_FAQ: Record<'bm' | 'en', FaqItem[]> = {
     },
     {
       q: 'Bagaimana cara bayar dan berapa kosnya?',
-      a: 'Kami sebut harga dahulu melalui WhatsApp berdasarkan kes anda. Harga bermula dari RM1,950 setiap tahun taksiran dan bergantung kepada kerumitan rekod anda. Anda hanya bayar selepas bersetuju dengan sebut harga, tiada caj tersembunyi.',
+      a: 'Harga bermula dari RM99 dan bergantung kepada pakej yang anda pilih. Pilih masalah anda di servis.ecukai.my untuk nampak harga sebelum daftar, atau minta sebut harga melalui WhatsApp. Tiada caj tersembunyi.',
     },
     {
       q: 'Boleh saya fail cukai sendiri?',
@@ -73,7 +73,7 @@ export const HOME_FAQ: Record<'bm' | 'en', FaqItem[]> = {
     },
     {
       q: 'How do I pay and what does it cost?',
-      a: 'We quote first on WhatsApp based on your case. Fees start from RM1,950 per year of assessment and depend on how complex your records are. You only pay after agreeing to the quote, with no hidden charges.',
+      a: 'Fees start from RM99 and depend on the package you choose. Pick your situation at servis.ecukai.my to see the price before you sign up, or ask for a quote on WhatsApp. No hidden charges.',
     },
     {
       q: 'Can I file my taxes myself?',

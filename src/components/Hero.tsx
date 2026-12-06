@@ -200,7 +200,7 @@ function Hero() {
               <MessageCircle className="h-[18px] w-[18px]" />
               {pick('Mula di WhatsApp', 'Start on WhatsApp')}
             </Button>
-            <Button to="/#perkhidmatan" size="lg" variant="outline" onClick={() => trackEvent('hero_cta_click', { cta: 'pricing' })}>
+            <Button href="https://servis.ecukai.my" size="lg" variant="outline" onClick={() => trackEvent('hero_cta_click', { cta: 'pricing' })}>
               {pick('Lihat harga', 'See pricing')}
               <ArrowRight className="h-4 w-4" />
             </Button>

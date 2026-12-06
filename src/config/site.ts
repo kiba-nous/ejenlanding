@@ -62,10 +62,12 @@ export const CALENDLY_EVENT_URL = `${CALENDLY_BASE}/personal-tax-guide-1-hour`;
  * so the site advertises one starting figure and quotes the rest on WhatsApp.
  */
 export const FILING = {
-  fromMYR: 1950,
-  fromLabel: 'RM1,950',
-  unitBm: 'tahun taksiran',
-  unitEn: 'year of assessment',
+  // Lowest package on servis.ecukai.my ("Dapat surat LHDN"). Keep in step
+  // with that site: it is the source of truth for prices.
+  fromMYR: 99,
+  fromLabel: 'RM99',
+  unitBm: 'ikut pakej',
+  unitEn: 'by package',
 } as const;
 
 /** Paid personal tax consultation. */
