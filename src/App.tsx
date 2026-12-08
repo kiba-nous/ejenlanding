@@ -9,7 +9,7 @@ import { Investors } from './components/Investors';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { TermsOfService } from './components/TermsOfService';
 import { WhatsAppButton } from './components/WhatsAppButton';
-import { ClassPromoPopup } from './components/ClassPromoPopup';
+import { PromoPopup } from './components/PromoPopup';
 import { EbookPage } from './components/EbookPage';
 import { EbookThankYou } from './components/EbookThankYou';
 import { ConsultationPage } from './components/ConsultationPage';
@@ -47,7 +47,7 @@ export function AppRoutes() {
           <Route path="*" element={<NotFound />} />
         </Routes>
         <WhatsAppButton />
-        <ClassPromoPopup />
+        <PromoPopup />
       </div>
     </>
   );

@@ -8,6 +8,7 @@ import { MobileApp } from './MobileApp';
 import { AskAi } from './AskAi';
 import { WhyUs } from './WhyUs';
 import { HomeFaq } from './HomeFaq';
+import { SurveyPromo } from './SurveyPromo';
 import { FinalCta } from './FinalCta';
 import { Footer } from './Footer';
 import { JsonLd } from './JsonLd';
@@ -65,6 +66,7 @@ function Home() {
         <AskAi />
         <WhyUs />
         <HomeFaq />
+        <SurveyPromo />
         <FinalCta />
       </main>
       <Footer />

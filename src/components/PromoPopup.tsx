@@ -4,46 +4,26 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { trackEvent } from '../utils/analytics';
+import { SURVEY_FORM_URL, isSurveyLive } from '../config/surveyPromo';
 import { Button } from './ui/button';
-
-const FORM_URL = 'https://forms.gle/TcEBUjxSXuFgNEKg8';
-
-// The popup retires itself once the class starts (Sun 1 Nov, 8.30 pm MYT), so
-// nobody signs up for a session they can no longer join.
-const CLASS_STARTS = new Date('2026-11-01T20:30:00+08:00');
-
-// Keyed to this class, so the next promo can reuse the component and still
-// reach visitors who already dismissed this one.
-const SEEN_KEY = 'promo-seen:kelas-cukai-bisnes-2026-11';
 
 const SHOW_DELAY_MS = 1500;
 
 // Conversion flows and legal pages: a popup there costs more than it earns.
 const HIDDEN_ON = ['/form', '/konsultasi-peribadi', '/ebook', '/booking', '/privacy-policy', '/terms-of-service'];
 
-function hasSeen(): boolean {
-  try {
-    return localStorage.getItem(SEEN_KEY) !== null;
-  } catch {
-    return false;
-  }
-}
-
-function markSeen(): void {
-  try {
-    localStorage.setItem(SEEN_KEY, new Date().toISOString());
-  } catch {
-    // Private mode or blocked storage: the popup may show again, which is fine.
-  }
-}
+// Shown on every visit (each time the site is opened or reloaded), but only
+// once per page load: moving between pages inside the site doesn't bring it
+// back. A module-level flag resets on every full load, unlike localStorage.
+let shownThisLoad = false;
 
 /**
- * One-time popup for the Kelas Asas Percukaian Bisnes poster.
+ * Popup for the current promo poster (eCukai survey lucky draw).
  *
- * Shown once per browser, on first visit, after a short delay so it doesn't
- * land before the page has painted.
+ * Shown on every visit, after a short delay so it doesn't land before the
+ * page has painted. Retires itself when the promo ends.
  */
-export function ClassPromoPopup() {
+export function PromoPopup() {
   const { pick } = useLanguage();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -52,12 +32,12 @@ export function ClassPromoPopup() {
   const hiddenHere = HIDDEN_ON.some((path) => pathname === path || pathname.startsWith(`${path}/`));
 
   useEffect(() => {
-    if (hiddenHere || hasSeen() || Date.now() >= CLASS_STARTS.getTime()) return;
+    if (hiddenHere || shownThisLoad || !isSurveyLive()) return;
 
     const timer = window.setTimeout(() => {
+      shownThisLoad = true;
       setOpen(true);
-      markSeen();
-      trackEvent('class_popup_view', { page: pathname });
+      trackEvent('survey_popup_view', { page: pathname });
     }, SHOW_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, [hiddenHere, pathname]);
@@ -84,11 +64,11 @@ export function ClassPromoPopup() {
 
   function dismiss(via: string) {
     setOpen(false);
-    trackEvent('class_popup_dismiss', { via });
+    trackEvent('survey_popup_dismiss', { via });
   }
 
   function register(via: string) {
-    trackEvent('class_popup_click', { via });
+    trackEvent('survey_popup_click', { via });
     setOpen(false);
   }
 
@@ -106,24 +86,28 @@ export function ClassPromoPopup() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-labelledby="class-promo-title"
+            aria-labelledby="promo-popup-title"
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
-            // Width follows the viewport height too, so the 4:5 poster plus
-            // the close and register buttons never overflow a short screen.
+            // Width follows the viewport height too, so the A4 poster
+            // (1 : 1.414) plus the close and form buttons never overflow a
+            // short screen.
             style={{
-              width: 'min(440px, calc((100dvh - 11.5rem) * 0.8), calc(100vw - 2rem))',
+              width: 'min(420px, calc((100dvh - 11.5rem) / 1.414), calc(100vw - 2rem))',
             }}
             className="relative mt-11"
           >
-            <h2 id="class-promo-title" className="sr-only">
-              Kelas Asas Percukaian Bisnes
+            <h2 id="promo-popup-title" className="sr-only">
+              {pick(
+                'Kaji selidik eCukai: menangi sesi percuma bersama ejen cukai berlesen',
+                'eCukai survey: win a free session with a licensed tax agent'
+              )}
             </h2>
 
-            {/* Sits above the card: inside it would cover the poster's badge. */}
+            {/* Sits above the card so it never covers the poster. */}
             <button
               ref={closeRef}
               type="button"
@@ -135,19 +119,19 @@ export function ClassPromoPopup() {
             </button>
 
             <div className="overflow-hidden rounded-2xl bg-white shadow-float">
-              <a href={FORM_URL} target="_blank" rel="noopener noreferrer" onClick={() => register('poster')}>
+              <a href={SURVEY_FORM_URL} target="_blank" rel="noopener noreferrer" onClick={() => register('poster')}>
                 <img
-                  src="/kelas-cukai-bisnes.webp"
-                  alt="Kelas Asas Percukaian Bisnes bersama Cik Afiqah Aqilah. Ahad, 1 November, 8.30–10.30 pm di Google Meet. Kelas sahaja RM55; Bundle Lengkap RM68 (kelas, rakaman, eBook dan template)."
-                  width={1080}
-                  height={1350}
-                  className="block aspect-[4/5] w-full"
+                  src="/survey-ecukai.webp"
+                  alt="Menangi sesi percuma bersama ejen cukai berlesen, 30 tahun pengalaman di LHDN. Selasa, 22 Disember 2026 di Menara Suezcap, KL Gateway Mall. Cabutan bertuah: 1 hari bersama ejen cukai, dan RM20 Touch 'n Go eWallet buat peserta yang menang. Isi borang di bit.ly/surveyecukai."
+                  width={1191}
+                  height={1685}
+                  className="block aspect-[794/1123] w-full"
                 />
               </a>
 
               <div className="flex items-center gap-2 p-3">
-                <Button href={FORM_URL} onClick={() => register('button')} className="flex-1">
-                  {pick('Daftar sekarang', 'Register now')}
+                <Button href={SURVEY_FORM_URL} onClick={() => register('button')} className="flex-1">
+                  {pick('Isi borang sekarang', 'Fill in the form')}
                   <ArrowUpRight className="h-4 w-4" />
                 </Button>
                 <Button variant="ghost" onClick={() => dismiss('later_button')}>
