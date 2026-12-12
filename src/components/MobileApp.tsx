@@ -60,7 +60,6 @@ function MobileApp() {
         {/* Copy */}
         <motion.div {...reveal(0.08)} className="order-1 lg:order-2 lg:col-span-7 lg:pl-6">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="eyebrow">{pick('Aplikasi eCukai', 'The eCukai app')}</span>
             <Badge>
               <Sparkles className="h-3.5 w-3.5" />
               {pick('Baharu', 'New')}

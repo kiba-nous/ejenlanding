@@ -106,7 +106,6 @@ function HowItWorks() {
       <div className="container-x">
         <SectionHeading
           align="split"
-          eyebrow={pick('Cara ia berfungsi', 'How it works')}
           title={pick('Tiga langkah. Tiada borang panjang.', 'Three steps. No long forms.')}
           subtitle={pick(
             'Semuanya berlaku di WhatsApp, jadi anda boleh uruskan cukai dalam masa rehat tengah hari.',

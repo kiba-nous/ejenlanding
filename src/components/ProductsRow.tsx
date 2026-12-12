@@ -75,7 +75,6 @@ function ProductsRow() {
       <div className="container-x">
         <SectionHeading
           align="split"
-          eyebrow={pick('Bantuan segera', 'Instant help')}
           title={pick('Belum sedia serahkan pemfailan? Mula di sini.', 'Not ready to hand over your filing? Start here.')}
           subtitle={pick('Dua cara untuk faham cukai anda sendiri.', 'Two ways to understand your own taxes.')}
         />

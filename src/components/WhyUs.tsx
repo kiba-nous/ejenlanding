@@ -47,8 +47,7 @@ function WhyUs() {
       <div className="container-x relative grid gap-12 lg:grid-cols-12 lg:gap-16">
         <motion.div {...reveal()} className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <span className="eyebrow text-white/60">{pick('Kenapa eCukai', 'Why eCukai')}</span>
-            <h2 className="mt-4 text-balance text-display-sm md:text-display-md">
+            <h2 className="text-balance text-display-sm md:text-display-md">
               {pick(
                 <>Proses yang <span className="text-brand-400">jelas</span> dari mula hingga akhir.</>,
                 <>A <span className="text-brand-400">clear</span> process from start to finish.</>

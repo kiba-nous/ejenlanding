@@ -55,9 +55,7 @@ function SurveyPromo() {
 
           <div className="relative grid gap-10 px-6 py-12 md:px-12 md:py-14 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <span className="eyebrow">{pick('Kaji selidik eCukai', 'eCukai survey')}</span>
-
-              <div className="mt-4 flex items-end gap-4">
+              <div className="flex items-end gap-4">
                 <div className="min-w-0 flex-1">
                   <h2 className="text-balance text-display-sm text-ink-900 md:text-display-md">
                     {pick(

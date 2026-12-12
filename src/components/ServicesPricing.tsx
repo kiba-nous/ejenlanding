@@ -39,7 +39,6 @@ function ServicesPricing() {
       <div className="container-x">
         <SectionHeading
           align="split"
-          eyebrow={pick('Harga', 'Pricing')}
           title={pick('Satu harga permulaan. Sebut harga sebelum mula.', 'One starting price. A quote before we begin.')}
           subtitle={pick(
             'Setiap kes berbeza. Lihat sebut harga lengkap untuk setiap perkhidmatan, atau hantar butiran anda dan kami beri sebut harga bertulis.',

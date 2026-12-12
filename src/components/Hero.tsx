@@ -174,13 +174,9 @@ function Hero() {
 
       <div className="container-x relative grid items-center gap-14 pb-16 pt-14 md:pb-24 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-28 lg:pt-24">
         <div className="lg:col-span-6">
-          <motion.p {...fadeUp(0)} className="eyebrow">
-            {pick('Platform pemfailan cukai Malaysia', 'Malaysian tax filing platform')}
-          </motion.p>
-
           <motion.h1
             {...fadeUp(0.06)}
-            className="mt-6 text-balance text-display-md text-ink-950 sm:text-display-lg xl:text-display-xl"
+            className="text-balance text-display-md text-ink-950 sm:text-display-lg xl:text-display-xl"
           >
             {pick(
               <>Fail cukai dengan betul, <span className="text-brand-600">tanpa pening kepala.</span></>,

@@ -1,5 +1,6 @@
 import { Navbar } from './Navbar';
 import { Hero } from './Hero';
+import { TrustedBy } from './TrustedBy';
 import { HowItWorks } from './HowItWorks';
 import { ServicesPricing } from './ServicesPricing';
 import { Testimonials } from './Testimonials';
@@ -20,7 +21,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 /**
  * Page order follows the visitor's questions in sequence:
- * what is this → how does it work → what does it cost → who else used it →
+ * what is this → who already trusts it → how does it work → what does it cost → who else used it →
  * what if I'm not ready (consultation, e-book, app,
  * AI chat) → why you →
  * remaining doubts → act.
@@ -58,6 +59,7 @@ function Home() {
       <Navbar />
       <main id="main">
         <Hero />
+        <TrustedBy />
         <HowItWorks />
         <ServicesPricing />
         <Testimonials />

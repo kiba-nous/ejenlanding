@@ -77,7 +77,6 @@ function Testimonials() {
       <div className="container-x">
         <SectionHeading
           align="split"
-          eyebrow={pick('Apa kata klien', 'From clients')}
           title={pick('Klien sebenar, kata-kata mereka sendiri.', 'Real clients, in their own words.')}
         />
 

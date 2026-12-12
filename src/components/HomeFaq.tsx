@@ -16,7 +16,6 @@ function HomeFaq() {
         <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <SectionHeading
             align="left"
-            eyebrow={pick('Soalan lazim', 'FAQ')}
             title={pick('Soalan yang selalu kami terima.', 'Questions we get every week.')}
             subtitle={pick('Tak jumpa jawapan? Tanya terus di WhatsApp.', 'Can’t find your answer? Ask us directly on WhatsApp.')}
           />

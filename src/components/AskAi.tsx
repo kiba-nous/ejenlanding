@@ -92,7 +92,6 @@ function AskAi() {
       <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
         <motion.div {...reveal()} className="lg:col-span-6">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="eyebrow">{pick('Tanya AI cukai', 'Ask the tax AI')}</span>
             <Badge>
               <Sparkles className="h-3.5 w-3.5" />
               {pick('Percuma', 'Free')}
