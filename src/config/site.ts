@@ -17,7 +17,7 @@ export const WHATSAPP_NUMBER = '60103216650';
 /** Human-readable version of the same number, for display. */
 export const WHATSAPP_DISPLAY = '+6010 321 6650';
 
-export const CONTACT_EMAIL = 'contact@ejencukai.my';
+export const CONTACT_EMAIL = 'contact@ecukai.my';
 
 /** eCukai receipt-scanner app on Google Play. */
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=my.ejencukai.receiptscanner';
